@@ -1,0 +1,135 @@
+{% extends 'landing/base.html' %}
+
+{% block title %}Корзина - MADMAX{% endblock %}
+
+{% block content %}
+<!-- Хедер -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+            <a href="{% url 'landing:home' %}" class="text-2xl font-bold text-gray-900">MADMAX</a>
+            <a href="{% url 'landing:home' %}" class="text-gray-600 hover:text-gray-900">← Вернуться на главную</a>
+        </div>
+    </div>
+</header>
+
+<!-- Корзина -->
+<div class="container mx-auto px-4 py-12 max-w-4xl">
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Корзина</h1>
+    
+    {% if cart_items %}
+    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div class="space-y-4">
+            {% for item in cart_items %}
+            <div class="flex items-center justify-between border-b pb-4">
+                <div class="flex-1">
+                    <h3 class="text-lg font-semibold text-gray-900">{{ item.variant.product.name }}</h3>
+                    <p class="text-gray-600">{{ item.variant.name }} ({{ item.variant.volume_ml }} мл)</p>
+                    <p class="text-gray-500 text-sm">Цена: {{ item.variant.price }} ₽</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateQuantity({{ item.variant.id }}, {{ item.quantity|add:'-1' }})" 
+                                class="w-8 h-8 rounded border border-gray-300 hover:bg-gray-100">-</button>
+                        <span class="w-12 text-center">{{ item.quantity }}</span>
+                        <button onclick="updateQuantity({{ item.variant.id }}, {{ item.quantity|add:'1' }})" 
+                                class="w-8 h-8 rounded border border-gray-300 hover:bg-gray-100">+</button>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-semibold text-gray-900">{{ item.subtotal }} ₽</p>
+                    </div>
+                    <button onclick="removeFromCart({{ item.variant.id }})" 
+                            class="text-red-600 hover:text-red-800 ml-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="mt-6 pt-6 border-t">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-2xl font-bold text-gray-900">Итого:</span>
+                <span class="text-3xl font-bold text-purple-600">{{ cart_total }} ₽</span>
+            </div>
+            <a href="{% url 'orders:checkout' %}" 
+               class="block w-full bg-purple-600 text-white text-center py-4 px-6 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                Оформить заказ
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="bg-white rounded-lg shadow-md p-12 text-center">
+        <svg class="w-24 h-24 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Корзина пуста</h2>
+        <p class="text-gray-600 mb-6">Добавьте товары в корзину, чтобы продолжить</p>
+        <a href="{% url 'landing:home' %}" class="inline-block bg-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+            Перейти к товарам
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function updateQuantity(variantId, quantity) {
+    if (quantity <= 0) {
+        removeFromCart(variantId);
+        return;
+    }
+    
+    fetch('{% url "orders:cart_update" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: `variant_id=${variantId}&quantity=${quantity}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    });
+}
+
+function removeFromCart(variantId) {
+    if (!confirm('Удалить товар из корзины?')) return;
+    
+    fetch('{% url "orders:cart_remove" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: `variant_id=${variantId}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    });
+}
+</script>
+{% endblock %}
+

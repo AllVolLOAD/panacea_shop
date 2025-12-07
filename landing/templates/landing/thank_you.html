@@ -1,0 +1,42 @@
+{% extends 'landing/base.html' %}
+
+{% block title %}Заказ принят - MADMAX{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-20 max-w-2xl text-center">
+    <div class="bg-white rounded-lg shadow-md p-12">
+        <div class="mb-6">
+            <svg class="w-24 h-24 mx-auto text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </div>
+        
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">Спасибо за ваш заказ!</h1>
+        <p class="text-xl text-gray-600 mb-8">
+            Ваш заказ №{{ order.id }} успешно принят
+        </p>
+        
+        <div class="bg-gray-50 rounded-lg p-6 mb-8 text-left">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Детали заказа:</h2>
+            <div class="space-y-2 text-gray-700">
+                <p><strong>Имя:</strong> {{ order.customer_name }}</p>
+                <p><strong>Телефон:</strong> {{ order.phone }}</p>
+                <p><strong>Способ связи:</strong> {{ order.get_contact_channels_display }}</p>
+                {% if order.comment %}
+                <p><strong>Комментарий:</strong> {{ order.comment }}</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <p class="text-gray-600 mb-8">
+            Наш менеджер свяжется с вами в ближайшее время по указанному способу связи.
+        </p>
+        
+        <a href="{% url 'landing:home' %}" 
+           class="inline-block bg-purple-600 text-white py-3 px-8 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+            Вернуться на главную
+        </a>
+    </div>
+</div>
+{% endblock %}
+

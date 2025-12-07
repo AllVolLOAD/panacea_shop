@@ -1,0 +1,49 @@
+{% extends 'landing/base.html' %}
+
+{% block title %}Политика конфиденциальности - MADMAX{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-12 max-w-4xl">
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Политика конфиденциальности</h1>
+    
+    <div class="prose prose-lg max-w-none">
+        <p class="text-gray-600 mb-4">
+            Настоящая Политика конфиденциальности определяет порядок обработки и защиты персональных данных пользователей.
+        </p>
+        
+        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">1. Общие положения</h2>
+        <p class="text-gray-600 mb-4">
+            Мы собираем и обрабатываем персональные данные в соответствии с требованиями законодательства РФ.
+        </p>
+        
+        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">2. Собираемые данные</h2>
+        <p class="text-gray-600 mb-4">
+            При оформлении заказа мы собираем следующую информацию:
+        </p>
+        <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+            <li>Имя</li>
+            <li>Номер телефона</li>
+            <li>Комментарий к заказу (опционально)</li>
+        </ul>
+        
+        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">3. Использование данных</h2>
+        <p class="text-gray-600 mb-4">
+            Собранные данные используются исключительно для обработки и выполнения заказов, связи с клиентами.
+        </p>
+        
+        <h2 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">4. Защита данных</h2>
+        <p class="text-gray-600 mb-4">
+            Мы принимаем все необходимые меры для защиты персональных данных от несанкционированного доступа.
+        </p>
+        
+        <p class="text-gray-600 mt-8">
+            Дата последнего обновления: {{ "now"|date:"d.m.Y" }}
+        </p>
+    </div>
+    
+    <div class="mt-8">
+        <a href="{% url 'landing:home' %}" class="text-purple-600 hover:text-purple-700">← Вернуться на главную</a>
+    </div>
+</div>
+{% endblock %}
+
