@@ -41,6 +41,7 @@ pip install -r requirements.txt
 2. Скопируйте каталог `wheels/` в контейнер (например, через volume-монтаж `-v /path/to/wheels:/workspace/panacea_shop/wheels`).
 3. В контейнере выполните `./scripts/install_from_wheels.sh ./wheels` — скрипт очистит proxy-переменные и установит зависимости флагами `--no-index --find-links`.
 4. Запустите проверку `python manage.py check` или `python manage.py runserver --skip-checks`.
+5. Если сервер поднять нельзя, но нужен HTML-превью лендинга, отрендерите статичный файл: `python manage.py render_preview --output dist/preview.html` и откройте полученный `dist/preview.html` в браузере.
 
 ### 2. Настройка окружения
 
