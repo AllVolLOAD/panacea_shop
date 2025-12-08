@@ -25,3 +25,4 @@
 
 ## Notes
 - If network is blocked, install Pillow and other deps from your wheel directory; see `scripts/clear_proxy_env.sh`/`.ps1` for clearing proxy vars before installs.
+- To push these commits to the shared repo from this environment, ensure you're on the target branch (e.g., `front`) and run `git push origin front`; other machines can then pull with `git fetch && git checkout front`.
