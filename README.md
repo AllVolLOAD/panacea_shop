@@ -28,6 +28,13 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+Если pip упирается в 403/ProxyError (корпоративный прокси или VPN):
+
+- Linux/Mac: `./scripts/clear_proxy_env.sh && pip install -r requirements.txt`
+- Windows PowerShell: `./scripts/clear_proxy_env.ps1 ; pip install -r requirements.txt`
+
+Скрипты просто убирают HTTP(S)_PROXY из текущей сессии, чтобы pip ходил напрямую к PyPI. Если прокси всё равно блокирует HTTPS-трафик, скачайте колёсико Pillow вручную (например, `Pillow‑10.4.0‑cp311‑cp311‑manylinux2014_x86_64.whl`) и установите: `pip install ./Pillow-10.4.0-cp311-cp311-manylinux2014_x86_64.whl`. После успешной установки Pillow и остальных зависимостей повторите проверку `python manage.py check`.
+
 ### 2. Настройка окружения
 
 Создайте файл `.env` на основе `.env.example`:
