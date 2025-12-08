@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('bees-parallax');
   if (!container) return;
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (prefersReducedMotion.matches) return;
+
   const layers = Array.from(container.querySelectorAll('.bee-layer'));
   if (!layers.length) return;
 

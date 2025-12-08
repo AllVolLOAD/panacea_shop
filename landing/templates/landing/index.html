@@ -29,9 +29,9 @@
 
 <!-- Параллакс пчёлы -->
 <div id="bees-parallax" class="bees-parallax" aria-hidden="true">
-    <img src="{% static 'images/bees/bee-1.svg' %}" alt="" class="bee-layer slow" data-speed="0.08" style="top: 12%; left: 6%;">
-    <img src="{% static 'images/bees/bee-2.svg' %}" alt="" class="bee-layer" data-speed="0.12" style="top: 38%; right: 8%;">
-    <img src="{% static 'images/bees/bee-3.svg' %}" alt="" class="bee-layer fast" data-speed="0.18" style="bottom: 10%; left: 18%;">
+    <img src="{% static 'images/bees/bee-1.svg' %}" alt="" class="bee-layer slow" data-speed="0.08" style="top: 12%; left: 6%;" loading="lazy">
+    <img src="{% static 'images/bees/bee-2.svg' %}" alt="" class="bee-layer" data-speed="0.12" style="top: 38%; right: 8%;" loading="lazy">
+    <img src="{% static 'images/bees/bee-3.svg' %}" alt="" class="bee-layer fast" data-speed="0.18" style="bottom: 10%; left: 18%;" loading="lazy">
 </div>
 
 <!-- Hero с параллаксом и CTA -->
@@ -263,7 +263,7 @@
                 <div class="space-y-6">
                     {% if product.image %}
                     <div class="rounded-3xl bg-gradient-to-br from-amber-50 to-white border border-amber-100 p-6 shadow-lg">
-                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full object-cover rounded-2xl">
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full object-cover rounded-2xl" loading="lazy">
                     </div>
                     {% endif %}
 
