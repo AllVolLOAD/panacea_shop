@@ -62,6 +62,13 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
+Если доступ в интернет ограничен и зависимости не ставятся, можно посмотреть статику лендинга без базы данных по адресу `/preview/`:
+
+```bash
+python manage.py runserver --skip-checks
+# затем откройте http://127.0.0.1:8000/preview/
+```
+
 Сайт будет доступен по адресу: http://127.0.0.1:8000/
 
 ## Структура проекта
