@@ -5,5 +5,6 @@ app_name = 'landing'
 
 urlpatterns = [
     path('', views.home, name='home'),
+    path('preview/', views.preview, name='preview'),
 ]
 

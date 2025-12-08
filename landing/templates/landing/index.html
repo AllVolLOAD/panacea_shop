@@ -2,95 +2,246 @@
 
 {% block content %}
 <!-- Хедер -->
-<header class="bg-white shadow-sm sticky top-0 z-50">
-    <div class="container mx-auto px-4 py-4">
-        <div class="flex items-center justify-between">
-            <div class="text-2xl font-bold text-gray-900">MADMAX</div>
-            <!-- Иконка корзины (будет добавлена позже) -->
-            <div class="flex items-center space-x-4">
-                <button id="cart-icon" onclick="openCartModal()" class="relative p-2 text-gray-700 hover:text-gray-900">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
-                    <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center {% if not request.session.cart %}hidden{% endif %}">0</span>
-                </button>
-                <span id="cart-total" class="text-sm font-semibold text-gray-900 {% if not request.session.cart %}hidden{% endif %}">0 ₽</span>
+<header class="bg-white/80 backdrop-blur sticky top-0 z-50 border-b border-gray-100">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="h-11 w-11 rounded-2xl bg-gradient-to-br from-purple-500 to-amber-400 flex items-center justify-center text-white font-bold">M</div>
+            <div>
+                <p class="text-xs uppercase tracking-[0.25rem] text-gray-500">madmax lab</p>
+                <p class="text-lg font-bold text-gray-900">Крем c прополисом</p>
             </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="hidden md:flex items-center space-x-3 text-sm text-gray-600">
+                <span class="flex items-center space-x-2"><span class="h-2 w-2 rounded-full bg-emerald-400"></span><span>Доставка 24–48 ч</span></span>
+                <span class="flex items-center space-x-2"><span class="h-2 w-2 rounded-full bg-amber-400"></span><span>Дерматологично</span></span>
+            </div>
+            <button id="cart-icon" onclick="openCartModal()" class="relative p-2 text-gray-700 hover:text-gray-900">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center {% if not request.session.cart %}hidden{% endif %}">0</span>
+            </button>
+            <span id="cart-total" class="text-sm font-semibold text-gray-900 {% if not request.session.cart %}hidden{% endif %}">0 ₽</span>
         </div>
     </div>
 </header>
 
 <!-- Параллакс пчёлы -->
 <div id="bees-parallax" class="bees-parallax" aria-hidden="true">
-    <img src="{% static 'images/bees/bee-1.svg' %}" alt="" class="bee-layer slow" data-speed="0.08" style="top: 12%; left: 6%;">
-    <img src="{% static 'images/bees/bee-2.svg' %}" alt="" class="bee-layer" data-speed="0.12" style="top: 38%; right: 8%;">
-    <img src="{% static 'images/bees/bee-3.svg' %}" alt="" class="bee-layer fast" data-speed="0.18" style="bottom: 10%; left: 18%;">
+    <img src="{% static 'images/bees/bee-1.svg' %}" alt="" class="bee-layer slow" data-speed="0.08" style="top: 12%; left: 6%;" loading="lazy">
+    <img src="{% static 'images/bees/bee-2.svg' %}" alt="" class="bee-layer" data-speed="0.12" style="top: 38%; right: 8%;" loading="lazy">
+    <img src="{% static 'images/bees/bee-3.svg' %}" alt="" class="bee-layer fast" data-speed="0.18" style="bottom: 10%; left: 18%;" loading="lazy">
 </div>
 
-<!-- Блок "Проблема/Решение" -->
-<section class="bg-gradient-to-br from-purple-50 to-pink-50 py-20">
-    <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-5xl font-bold text-gray-900 mb-6">
-                Решение для вашей кожи
+<!-- Hero с параллаксом и CTA -->
+<section class="relative overflow-hidden bg-gradient-to-br from-amber-50 via-white to-purple-50 pb-20 pt-16">
+    <div class="absolute -right-32 -top-32 h-72 w-72 rounded-full bg-amber-200/40 blur-3xl"></div>
+    <div class="absolute -left-16 bottom-10 h-80 w-80 rounded-full bg-purple-200/30 blur-3xl"></div>
+    <div class="container mx-auto px-4 lg:flex lg:items-center lg:space-x-12 relative">
+        <div class="lg:w-1/2 space-y-6">
+            <div class="inline-flex items-center space-x-2 rounded-full bg-white/70 px-4 py-2 text-sm text-amber-700 shadow-sm">
+                <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+                <span>Медовый параллакс — эффект пролёта пчёл</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                Натуральный крем от воспалений и сухости — деликатный уход с прополисом
             </h1>
-            <p class="text-xl text-gray-700 mb-8">
-                Премиальный крем с натуральными компонентами для здоровой и сияющей кожи
+            <p class="text-lg text-gray-700 leading-relaxed">
+                Снимает покраснения точечно, ускоряет восстановление кожи и оставляет невидимую защитную вуаль с первым нанесением.
             </p>
-            <div class="grid md:grid-cols-2 gap-8 mt-12">
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Проблема</h3>
-                    <p class="text-gray-600">Сухая, тусклая кожа, потеря эластичности, первые признаки старения</p>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#product-section" class="inline-flex items-center justify-center bg-gradient-to-r from-purple-600 to-amber-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg shadow-amber-200 hover:shadow-xl hover:scale-[1.01] transition-transform">Купить сейчас</a>
+                <button class="inline-flex items-center space-x-2 px-5 py-3 rounded-xl border border-gray-200 bg-white text-gray-900 shadow-sm hover:border-gray-300">
+                    <span>Состав и сертификаты</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+            <div class="grid grid-cols-3 gap-4 pt-4 text-sm text-gray-700">
+                <div class="rounded-2xl border border-gray-100 bg-white/80 p-4 shadow-sm">
+                    <p class="font-semibold text-gray-900">99% пользователей</p>
+                    <p class="text-gray-600">Отметили визуальное улучшение через 7 дней</p>
                 </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Решение</h3>
-                    <p class="text-gray-600">Интенсивное увлажнение, восстановление упругости, сияющий и здоровый вид</p>
+                <div class="rounded-2xl border border-gray-100 bg-white/80 p-4 shadow-sm">
+                    <p class="font-semibold text-gray-900">Точечное нанесение</p>
+                    <p class="text-gray-600">Мазь прицельно закрывает воспаление</p>
+                </div>
+                <div class="rounded-2xl border border-gray-100 bg-white/80 p-4 shadow-sm">
+                    <p class="font-semibold text-gray-900">Без липкости</p>
+                    <p class="text-gray-600">Пропитывается, оставляя матовый финиш</p>
+                </div>
+            </div>
+        </div>
+        <div class="lg:w-1/2 mt-10 lg:mt-0">
+            <div class="relative rounded-[30px] border border-white/60 bg-white shadow-2xl shadow-amber-100/60 p-6">
+                <div class="absolute inset-0 rounded-[30px] bg-gradient-to-br from-amber-100/60 via-white to-purple-100/50 blur-2xl"></div>
+                <div class="relative grid gap-6">
+                    <div class="grid grid-cols-2 gap-4 items-center">
+                        <div class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
+                            <div class="flex h-full items-end justify-center bg-[radial-gradient(circle_at_30%_30%,rgba(255,182,193,0.35),transparent_45%),radial-gradient(circle_at_70%_70%,rgba(255,214,102,0.45),transparent_40%)]">
+                                <span class="mb-4 text-sm text-gray-700 bg-white/70 px-3 py-1 rounded-full">До</span>
+                            </div>
+                        </div>
+                        <div class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-emerald-50 to-white overflow-hidden relative">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(16,185,129,0.3),transparent_40%),radial-gradient(circle_at_30%_70%,rgba(99,102,241,0.25),transparent_40%)]"></div>
+                            <div class="flex h-full items-end justify-center">
+                                <span class="mb-4 text-sm text-emerald-700 bg-white/80 px-3 py-1 rounded-full">После</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-white/80 border border-gray-100 p-5 shadow-sm">
+                        <p class="text-gray-800 font-semibold mb-2">Тонкий слой мази сразу изолирует прыщ</p>
+                        <p class="text-gray-600">Прополис и пептиды работают в дерме, уменьшая покраснение и ускоряя заживление без ощущения плёнки.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="rounded-2xl bg-gradient-to-r from-white to-amber-50 p-4 border border-amber-100">
+                            <p class="font-semibold text-amber-800">Точечная аппликация</p>
+                            <p class="text-amber-700">Наносите на воспаление — формула фиксируется локально.</p>
+                        </div>
+                        <div class="rounded-2xl bg-gradient-to-r from-white to-purple-50 p-4 border border-purple-100">
+                            <p class="font-semibold text-purple-800">Общее увлажнение</p>
+                            <p class="text-purple-700">Лёгкая текстура даёт ровный тон и мягкость по всей зоне нанесения.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Блок "Состав/Безопасность" -->
-<section class="py-20 bg-white">
-    <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Состав и безопасность</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">INCI состав</h3>
-                    <p class="text-gray-600 mb-4">Натуральные компоненты, гиалуроновая кислота, витамины, масла</p>
-                    <p class="text-sm text-gray-500">Полный состав указан на упаковке</p>
+<!-- Серия визуалов: точечное нанесение и результат -->
+<section class="bg-white py-16">
+    <div class="container mx-auto px-4 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-center md:space-x-10">
+            <div class="md:w-1/2 rounded-3xl overflow-hidden shadow-xl bg-gradient-to-br from-gray-900 to-gray-700 text-white">
+                <div class="p-8 space-y-6">
+                    <p class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs uppercase tracking-[0.2rem]">Step 1 — точечно</p>
+                    <h3 class="text-2xl font-semibold">Лицо с воспалением</h3>
+                    <p class="text-gray-200">Фото до: покраснение на щеке. Мы наносим микродозу мази прямо на воспалённый участок.</p>
+                    <div class="rounded-2xl bg-white/10 h-52 flex items-center justify-center text-sm">Фотография лица «до»</div>
                 </div>
-                <div>
-                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Безопасность</h3>
-                    <ul class="text-gray-600 space-y-2">
-                        <li>✓ Протестировано дерматологами</li>
-                        <li>✓ Без парабенов и сульфатов</li>
-                        <li>✓ Подходит для чувствительной кожи</li>
-                        <li>✓ Срок годности: 24 месяца</li>
-                    </ul>
+            </div>
+            <div class="md:w-1/2 mt-8 md:mt-0 rounded-3xl overflow-hidden shadow-xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-100">
+                <div class="p-8 space-y-6">
+                    <p class="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs uppercase tracking-[0.2rem] text-emerald-800">Step 2 — ровный тон</p>
+                    <h3 class="text-2xl font-semibold text-gray-900">После применения</h3>
+                    <p class="text-gray-700">Фото через 48 часов: покраснение стало спокойным, текстура кожи выровнялась, нет блеска.</p>
+                    <div class="rounded-2xl bg-white h-52 border border-emerald-100 flex items-center justify-center text-sm text-gray-600">Фотография лица «после»</div>
                 </div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="rounded-2xl border border-gray-100 bg-white shadow-lg p-6 space-y-4">
+                <p class="text-xs uppercase tracking-[0.2rem] text-amber-700">Локально</p>
+                <h4 class="text-lg font-semibold text-gray-900">Снимаем воспаление за ночь</h4>
+                <p class="text-gray-600">Плотнее наносим на прыщ — пчелиный воск образует комфортный барьер.</p>
+            </div>
+            <div class="rounded-2xl border border-gray-100 bg-white shadow-lg p-6 space-y-4">
+                <p class="text-xs uppercase tracking-[0.2rem] text-purple-700">Системно</p>
+                <h4 class="text-lg font-semibold text-gray-900">Успокаиваем всю зону</h4>
+                <p class="text-gray-600">Тонкий слой на щеках и подбородке — меньше шелушений, ровный тон.</p>
+            </div>
+            <div class="rounded-2xl border border-gray-100 bg-white shadow-lg p-6 space-y-4">
+                <p class="text-xs uppercase tracking-[0.2rem] text-emerald-700">Контроль</p>
+                <h4 class="text-lg font-semibold text-gray-900">Без жирного блеска</h4>
+                <p class="text-gray-600">Формула матирует и не конфликтует с макияжем.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Блок "До/После" или отзывы -->
-<section class="py-20 bg-gray-50">
+<!-- Зарисовка: работа на клеточном уровне -->
+<section class="bg-gradient-to-b from-gray-50 via-white to-amber-50 py-16">
     <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Результаты</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">До</h3>
-                    <p class="text-gray-600">Сухая, тусклая кожа, видимые признаки усталости</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">После</h3>
-                    <p class="text-gray-600">Увлажнённая, сияющая кожа, здоровый и свежий вид</p>
-                </div>
+        <div class="max-w-5xl mx-auto text-center space-y-6">
+            <p class="inline-flex items-center rounded-full bg-purple-100 px-4 py-2 text-xs uppercase tracking-[0.25rem] text-purple-800">клеточный эффект</p>
+            <h2 class="text-4xl font-bold text-gray-900">Как работает крем в дерме</h2>
+            <p class="text-lg text-gray-700">Схема демонстрирует движение прополиса, пептидов и гиалуроновой кислоты — с поверхности в глубокие слои кожи.</p>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6 mt-12">
+            <div class="rounded-3xl bg-white shadow-xl border border-purple-100 p-6 space-y-4">
+                <div class="h-36 rounded-2xl bg-gradient-to-br from-amber-50 to-white border border-amber-100 flex items-center justify-center text-sm text-amber-800">Иллюстрация проникновения</div>
+                <h3 class="text-xl font-semibold text-gray-900">Экранирующий слой</h3>
+                <p class="text-gray-600">Пчелиный воск фиксирует активы на коже, снижает трансэпидермальную потерю воды.</p>
             </div>
+            <div class="rounded-3xl bg-white shadow-xl border border-purple-100 p-6 space-y-4">
+                <div class="h-36 rounded-2xl bg-gradient-to-br from-purple-50 to-white border border-purple-100 flex items-center justify-center text-sm text-purple-800">Схема клеток</div>
+                <h3 class="text-xl font-semibold text-gray-900">Пептидный сигнал</h3>
+                <p class="text-gray-600">Пептиды и ниацинамид уменьшают покраснение, ускоряют обновление кожи.</p>
+            </div>
+            <div class="rounded-3xl bg-white shadow-xl border border-purple-100 p-6 space-y-4">
+                <div class="h-36 rounded-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 flex items-center justify-center text-sm text-emerald-800">Микро-иллюстрация влаги</div>
+                <h3 class="text-xl font-semibold text-gray-900">Глубокое увлажнение</h3>
+                <p class="text-gray-600">Гиалуроновая кислота удерживает воду, а масла успокаивают реактивную кожу.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Отзывы -->
+<section class="bg-white py-16">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10">
+            <div>
+                <p class="text-sm uppercase tracking-[0.25rem] text-gray-500">опыт покупателей</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Реальные отзывы</h2>
+            </div>
+            <p class="text-gray-600 mt-4 md:mt-0 md:max-w-lg">Мы собираем обратную связь после недели и месяца использования. Люди отмечают исчезновение покраснений, комфорт после бритья и быстрый эффект на точечные воспаления.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <article class="rounded-2xl border border-gray-100 bg-gradient-to-b from-white to-amber-50/60 p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="font-semibold text-gray-900">Анна, 27</p>
+                        <p class="text-sm text-gray-500">Комбинированная кожа</p>
+                    </div>
+                    <div class="flex text-amber-500" aria-label="5 из 5"><span>★★★★★</span></div>
+                </div>
+                <p class="text-gray-700">«Наношу только на прыщи — утром отёчность почти исчезает. Не липнет, можно поверх тональный.»</p>
+            </article>
+            <article class="rounded-2xl border border-gray-100 bg-gradient-to-b from-white to-purple-50/60 p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="font-semibold text-gray-900">Мария, 31</p>
+                        <p class="text-sm text-gray-500">Чувствительная кожа</p>
+                    </div>
+                    <div class="flex text-amber-500" aria-label="5 из 5"><span>★★★★★</span></div>
+                </div>
+                <p class="text-gray-700">«Наконец-то средство, которое не раздражает. Краснота уходит, кожа спокойная и матовая.»</p>
+            </article>
+            <article class="rounded-2xl border border-gray-100 bg-gradient-to-b from-white to-emerald-50/60 p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="font-semibold text-gray-900">Илья, 24</p>
+                        <p class="text-sm text-gray-500">После бритья</p>
+                    </div>
+                    <div class="flex text-amber-500" aria-label="5 из 5"><span>★★★★★</span></div>
+                </div>
+                <p class="text-gray-700">«Использую как пост-шейв. Нет раздражения, порезы затягиваются быстрее, запах меда лёгкий.»</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Фотографии с производства -->
+<section class="bg-gray-50 py-16">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+            <div>
+                <p class="text-sm uppercase tracking-[0.25rem] text-gray-500">прозрачность</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Производство и лаборатория</h2>
+            </div>
+            <p class="text-gray-600 mt-4 md:mt-0 md:max-w-lg">Стерильные условия, холодная фильтрация прополиса и ручной контроль каждой партии.</p>
+        </div>
+        <div class="grid md:grid-cols-4 gap-4">
+            <div class="md:col-span-2 h-64 rounded-3xl bg-white shadow-lg border border-gray-100 flex items-center justify-center text-gray-600">Главный цех — заливка</div>
+            <div class="h-64 rounded-3xl bg-white shadow-lg border border-gray-100 flex items-center justify-center text-gray-600">Стерильная лаборатория</div>
+            <div class="h-64 rounded-3xl bg-white shadow-lg border border-gray-100 flex items-center justify-center text-gray-600">Склад готовой продукции</div>
+            <div class="h-64 rounded-3xl bg-white shadow-lg border border-gray-100 flex items-center justify-center text-gray-600">Тесты стабильности</div>
+            <div class="md:col-span-2 h-64 rounded-3xl bg-white shadow-lg border border-gray-100 flex items-center justify-center text-gray-600">Сырьё: прополис и масла</div>
+            <div class="h-64 rounded-3xl bg-white shadow-lg border border-gray-100 flex items-center justify-center text-gray-600">Ручная проверка упаковки</div>
+            <div class="h-64 rounded-3xl bg-white shadow-lg border border-gray-100 flex items-center justify-center text-gray-600">Экологичная тара</div>
         </div>
     </div>
 </section>
@@ -98,50 +249,76 @@
 <!-- Блок продукта с выбором объёма -->
 <section class="py-20 bg-white" id="product-section">
     <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
+        <div class="max-w-5xl mx-auto">
             {% if product %}
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">{{ product.name }}</h2>
-            {% if product.description %}
-            <p class="text-center text-gray-600 mb-8">{{ product.description }}</p>
-            {% endif %}
-            
-            {% if product.image %}
-            <div class="mb-8 flex justify-center">
-                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="max-w-md rounded-lg shadow-lg">
+            <div class="text-center mb-6 space-y-2">
+                <p class="text-sm uppercase tracking-[0.25rem] text-gray-500">ассортимент</p>
+                <h2 class="text-4xl font-bold text-gray-900">{{ product.name }}</h2>
+                {% if product.description %}
+                <p class="text-lg text-gray-600">{{ product.description }}</p>
+                {% endif %}
             </div>
-            {% endif %}
-            
-            {% if product.video %}
-            <div class="mb-8 flex justify-center">
-                <video controls class="max-w-md rounded-lg shadow-lg">
-                    <source src="{{ product.video.url }}" type="video/mp4">
-                    Ваш браузер не поддерживает видео.
-                </video>
-            </div>
-            {% endif %}
-            
-            <div class="bg-gray-50 rounded-lg p-8">
-                <h3 class="text-2xl font-semibold text-gray-900 mb-6 text-center">Выберите объём</h3>
-                
-                <div class="grid md:grid-cols-2 gap-6 mb-8">
-                    {% for variant in variants %}
-                    <div class="variant-card bg-white p-6 rounded-lg shadow-md border-2 border-transparent hover:border-purple-500 cursor-pointer transition-all" 
-                         data-variant-id="{{ variant.id }}"
-                         data-variant-price="{{ variant.price }}"
-                         data-variant-name="{{ variant.name }}">
-                        <div class="flex items-center justify-between mb-4">
-                            <h4 class="text-xl font-semibold text-gray-900">{{ variant.name }}</h4>
-                            <span class="text-2xl font-bold text-purple-600">{{ variant.price }} ₽</span>
-                        </div>
-                        <p class="text-gray-600 mb-4">Объём: {{ variant.volume_ml }} мл</p>
-                        <button class="add-to-cart-btn w-full bg-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-purple-700 transition-colors"
-                                data-variant-id="{{ variant.id }}">
-                            В корзину
-                        </button>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
+                    {% if product.image %}
+                    <div class="rounded-3xl bg-gradient-to-br from-amber-50 to-white border border-amber-100 p-6 shadow-lg">
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full object-cover rounded-2xl" loading="lazy">
                     </div>
-                    {% empty %}
-                    <p class="text-center text-gray-600 col-span-2">Варианты товара пока не добавлены</p>
-                    {% endfor %}
+                    {% endif %}
+
+                    {% if product.video %}
+                    <div class="rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+                        <video controls class="w-full">
+                            <source src="{{ product.video.url }}" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+                    {% endif %}
+
+                    <div class="grid grid-cols-3 gap-3 text-sm">
+                        <div class="rounded-2xl bg-gray-50 border border-gray-100 p-4 text-left">
+                            <p class="font-semibold text-gray-900">Доставка 24–48 ч</p>
+                            <p class="text-gray-600">Курьером или пункт выдачи</p>
+                        </div>
+                        <div class="rounded-2xl bg-gray-50 border border-gray-100 p-4 text-left">
+                            <p class="font-semibold text-gray-900">Оплата онлайн</p>
+                            <p class="text-gray-600">Карты и быстрые платежи</p>
+                        </div>
+                        <div class="rounded-2xl bg-gray-50 border border-gray-100 p-4 text-left">
+                            <p class="font-semibold text-gray-900">Возврат 14 дней</p>
+                            <p class="text-gray-600">Если не подошло</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-3xl p-8 shadow-xl border border-gray-100">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Выберите объём</h3>
+                    <p class="text-gray-600 mb-6">Линейка для точечного нанесения и ухода по всей зоне лица.</p>
+
+                    <div class="grid md:grid-cols-2 gap-4 mb-8">
+                        {% for variant in variants %}
+                        <div class="variant-card bg-white p-5 rounded-2xl shadow-md border-2 border-transparent hover:border-purple-500 cursor-pointer transition-all"
+                             data-variant-id="{{ variant.id }}"
+                             data-variant-price="{{ variant.price }}"
+                             data-variant-name="{{ variant.name }}">
+                            <div class="flex items-start justify-between mb-3">
+                                <div>
+                                    <p class="text-sm uppercase tracking-[0.15rem] text-gray-500">{{ variant.volume_ml }} мл</p>
+                                    <h4 class="text-xl font-semibold text-gray-900">{{ variant.name }}</h4>
+                                </div>
+                                <span class="text-2xl font-bold text-purple-600">{{ variant.price }} ₽</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">Подходит для ежедневного ухода и точечной терапии.</p>
+                            <button class="add-to-cart-btn w-full bg-gradient-to-r from-purple-600 to-amber-500 text-white py-3 px-6 rounded-xl font-semibold hover:shadow-lg transition-shadow"
+                                    data-variant-id="{{ variant.id }}">
+                                В корзину
+                            </button>
+                        </div>
+                        {% empty %}
+                        <p class="text-center text-gray-600 col-span-2">Варианты товара пока не добавлены</p>
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
             {% else %}
@@ -153,23 +330,29 @@
     </div>
 </section>
 
-<!-- Блок FAQ -->
-<section class="py-20 bg-gray-50">
+<!-- FAQ -->
+<section class="py-16 bg-gray-50">
     <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Часто задаваемые вопросы</h2>
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                <div>
+                    <p class="text-sm uppercase tracking-[0.25rem] text-gray-500">faq</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Вопросы</h2>
+                </div>
+                <p class="text-gray-600 mt-4 md:mt-0 md:max-w-lg">Коротко о применении, безопасности и хранении крема.</p>
+            </div>
             <div class="space-y-4">
-                <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
                     <h3 class="text-xl font-semibold text-gray-900 mb-2">Как использовать крем?</h3>
-                    <p class="text-gray-600">Нанесите крем на очищенную кожу лица утром и вечером, аккуратно вбивая подушечками пальцев.</p>
+                    <p class="text-gray-600">Нанесите на очищенную кожу лица утром и вечером. Для прыщей — точечно под ватную палочку, для ухода — тонким слоем.</p>
                 </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
                     <h3 class="text-xl font-semibold text-gray-900 mb-2">Подходит ли для чувствительной кожи?</h3>
-                    <p class="text-gray-600">Да, крем протестирован дерматологами и подходит для чувствительной кожи.</p>
+                    <p class="text-gray-600">Да, формула без парабенов и сульфатов, протестирована дерматологами, подходит реактивной коже.</p>
                 </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
                     <h3 class="text-xl font-semibold text-gray-900 mb-2">Как долго хранится крем?</h3>
-                    <p class="text-gray-600">Срок годности составляет 24 месяца с момента производства.</p>
+                    <p class="text-gray-600">Срок годности — 24 месяца. Храните плотно закрытым, вдали от прямого солнца.</p>
                 </div>
             </div>
         </div>
@@ -179,27 +362,35 @@
 <!-- Футер -->
 <footer class="bg-gray-900 text-white py-12">
     <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
-            <div class="grid md:grid-cols-3 gap-8 mb-8">
-                <div>
-                    <h3 class="text-xl font-bold mb-4">MADMAX</h3>
-                    <p class="text-gray-400">Премиальный уход за кожей</p>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Информация</h4>
-                    <ul class="space-y-2 text-gray-400">
-                        <li><a href="{% url 'legal:privacy' %}" class="hover:text-white">Политика конфиденциальности</a></li>
-                        <li><a href="{% url 'legal:terms' %}" class="hover:text-white">Пользовательское соглашение</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Контакты</h4>
-                    <p class="text-gray-400">По вопросам заказа обращайтесь к менеджеру</p>
-                </div>
+        <div class="grid md:grid-cols-4 gap-8 mb-10">
+            <div class="space-y-3">
+                <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-amber-400 text-white font-bold">M</div>
+                <p class="text-gray-300">Премиальный уход с прополисом и пептидами.</p>
             </div>
-            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
-                <p>&copy; 2024 MADMAX. Все права защищены.</p>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Навигация</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="#product-section" class="hover:text-white">Каталог</a></li>
+                    <li><a href="#" class="hover:text-white">Отзывы</a></li>
+                    <li><a href="#" class="hover:text-white">Производство</a></li>
+                </ul>
             </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Документы</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="{% url 'legal:privacy' %}" class="hover:text-white">Политика конфиденциальности</a></li>
+                    <li><a href="{% url 'legal:terms' %}" class="hover:text-white">Пользовательское соглашение</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Контакты</h4>
+                <p class="text-gray-300">По вопросам заказа обращайтесь к менеджеру.</p>
+                <p class="text-gray-300">Телефон: +7 (000) 000-00-00</p>
+                <p class="text-gray-300">Почта: hello@madmax.lab</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-6 text-center text-gray-400">
+            <p>&copy; 2024 MADMAX. Все права защищены.</p>
         </div>
     </div>
 </footer>
@@ -279,23 +470,23 @@ function openCartModal() {
             });
         }
         {% endif %}
-    
+
     // Выбор варианта
     document.querySelectorAll('.variant-card').forEach(function(card) {
         card.addEventListener('click', function() {
             const variantId = this.dataset.variantId;
             const variantPrice = this.dataset.variantPrice;
-            
+
             // Убираем выделение с других карточек
             document.querySelectorAll('.variant-card').forEach(c => {
                 c.classList.remove('border-purple-500');
                 c.classList.add('border-transparent');
             });
-            
+
             // Выделяем выбранную карточку
             this.classList.remove('border-transparent');
             this.classList.add('border-purple-500');
-            
+
             // Отправляем событие в Яндекс.Метрику
             {% if YANDEX_METRICA_ID and YANDEX_METRICA_ID != 'your-yandex-metrika-id' %}
             if (typeof ym !== 'undefined') {
@@ -307,27 +498,27 @@ function openCartModal() {
             {% endif %}
         });
     });
-    
+
     // Клик по кнопке "В корзину"
     document.querySelectorAll('.add-to-cart-btn').forEach(function(btn) {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
-            
+
             const variantId = this.dataset.variantId;
             if (!variantId) {
                 console.error('Variant ID не найден в data-variant-id');
                 return;
             }
-            
+
             const variantCard = this.closest('.variant-card');
             if (!variantCard) {
                 console.error('Не найден родительский элемент variant-card');
                 return;
             }
-            
+
             const variantPrice = variantCard.dataset.variantPrice;
-            
+
             // Отправляем событие в Яндекс.Метрику
             {% if YANDEX_METRICA_ID and YANDEX_METRICA_ID != 'your-yandex-metrika-id' %}
             if (typeof ym !== 'undefined') {
@@ -337,7 +528,7 @@ function openCartModal() {
                 });
             }
             {% endif %}
-            
+
             // Добавляем товар в корзину через AJAX
             const csrftoken = getCSRFToken();
             if (!csrftoken) {
@@ -345,9 +536,9 @@ function openCartModal() {
                 showNotification('Ошибка безопасности. Перезагрузите страницу.', 'error');
                 return;
             }
-            
+
             console.log('Добавляем товар в корзину:', variantId); // Для отладки
-            
+
             fetch('{% url "orders:cart_add" %}', {
                 method: 'POST',
                 headers: {
@@ -396,4 +587,3 @@ fetch('{% url "orders:cart" %}', {
     .catch(error => console.error('Ошибка загрузки корзины:', error));
 </script>
 {% endblock %}
-

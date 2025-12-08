@@ -6,6 +6,10 @@
   z-index: 5;
 }
 
+.bees-parallax img {
+  user-select: none;
+}
+
 @media (max-width: 767px) {
   .bees-parallax {
     display: none;
@@ -46,4 +50,10 @@
   }
 }
 
-
+@media (prefers-reduced-motion: reduce) {
+  .bee-layer {
+    animation: none;
+    transition: none;
+    transform: none !important;
+  }
+}
